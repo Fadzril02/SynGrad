@@ -122,7 +122,8 @@ Status: **Live** (in production) · **Dev** (on dev, not merged) · **Agreed** (
 - Reading: UTM text slips → rules; UniKL text slips → AI text reader (tested OK in /lab). Scans → best effort, "Needs review" if AI fails.
 - Needed for UniKL: production tenant row, real UniKL grading scale (from a slip/handbook grading key), student email domain, 1–2 seeded programmes, a few UniKL testers.
 - Deferred until after first-semester review: transcript import, other institutions, staff-email advisor signup, shared course library/crowd verification, payments in code, planner.
-- Why: the plan had no deadline and kept growing; two campuses with text slips keep AI cost and work small. Detail: project doc "Finishable SynGrad launch plan".
+- Why: the plan had no deadline and kept growing; two campuses with text slips keep AI cost and work small.
+- 2026-11-10: confirmed UTM + UniKL even though UniKL has its own tracking app — SynGrad must offer what it doesn't (planning, graduation estimate, diploma credit transfer). Survey hint (n=9): planning is the hard part, all results are text PDFs → scan reading is best effort only. Detail: project doc "Finishable SynGrad launch plan".
 
 ---
 

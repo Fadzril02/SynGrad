@@ -14,6 +14,7 @@
 - Verify "fixed in code" separately from "live in production".
 - Stack: React/Vite (Vercel), FastAPI (Render), Supabase, Groq, Resend.
 - Before saying done: run `py -3.12 -m pytest backend/tests -q` and `npm run build`; both must pass.
+- Every new feature or function must ship with tests that prove it works (happy path + main failure case); no untested code. Report a manual staging check for anything user-facing.
 - Standards detail: Essentials.md
 - Keep answers short; list changed files and test results.
 - Skills: ponytail for every change; /ponytail-review before commit; verification-before-completion before saying done; diagnosing-bugs for errors; test-driven-development for engine logic; frontend-design + DesignSystem.md for UI; code-review + deploy-checklist before merging to main.
