@@ -35,7 +35,7 @@ verify_environment()
 
 app = FastAPI(
     title=f"{settings.PROJECT_NAME} API Engine",
-    description=f"Automated Degree Audit & Transcript Parser Engine by {settings.COMPANY_NAME}",
+    description=f"Automated Degree Audit & Transcript Parser Engine by {settings.OWNER_NAME}",
     version="1.0.0",
     docs_url="/docs",
     redoc_url="/redoc"
@@ -84,7 +84,7 @@ app.include_router(lab.router)
 async def root():
     return {
         "message": f"Welcome to {settings.PROJECT_NAME} Engine",
-        "company": settings.COMPANY_NAME,
+        "company": settings.OWNER_NAME,
         "environment": settings.ENVIRONMENT,
         "docs": "/docs"
     }

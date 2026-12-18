@@ -1,6 +1,5 @@
 """
 [PROJECT_NAME] PyMuPDF Fast Byte-Stream Extractor
-Company: [COMPANY_NAME]
 """
 
 from typing import List, Dict, Any

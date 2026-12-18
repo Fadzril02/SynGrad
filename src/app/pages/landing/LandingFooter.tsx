@@ -1,5 +1,6 @@
 import React from "react";
 import { GraduationCap, Mail, ShieldCheck } from "lucide-react";
+import { PRODUCT } from "../../../config/product";
 
 export function LandingFooter() {
   const currentYear = new Date().getFullYear();
@@ -24,21 +25,23 @@ export function LandingFooter() {
           </div>
 
           {/* Contact Details */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 text-xs text-ink">
-            <a
-              href="mailto:novusmandiri@gmail.com"
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-[#E5E7EB] text-[#1E3A8A] hover:text-[#1E3A8A] hover:border-[#1E3A8A]/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
-            >
-              <Mail className="w-3.5 h-3.5 text-[#1E3A8A]" />
-              <span>Contact: novusmandiri@gmail.com</span>
-            </a>
-          </div>
+          {PRODUCT.contactEmail && (
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 text-xs text-ink">
+              <a
+                href={`mailto:${PRODUCT.contactEmail}`}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-[#E5E7EB] text-[#1E3A8A] hover:text-[#1E3A8A] hover:border-[#1E3A8A]/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#1E3A8A]" />
+                <span>Contact: {PRODUCT.contactEmail}</span>
+              </a>
+            </div>
+          )}
         </div>
 
         {/* Legal & Regulatory Notices */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#475569] leading-relaxed">
           <div className="space-y-1">
-            <p>© {currentYear} SynGrad™. All rights reserved.</p>
+            <p>© {currentYear} {PRODUCT.ownerName}. All rights reserved.</p>
             <p className="text-ink-muted">SynGrad™ is a trademark of its owner.</p>
           </div>
 

@@ -111,8 +111,8 @@ Vercel: React 19 + Vite SPA ──(Supabase JS: auth, RLS reads, slip upload)─
 - Lazy imports: `pymupdf` and the `openai` SDK are imported inside the functions that use them; `MicroLLMFallback.client` is built on first use. `tests/test_lazy_imports.py` asserts `import app.main` loads neither.
 
 ## 8. Config (env)
-Backend: `ENVIRONMENT`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY`, `LLM_API_KEY` (or `GROQ_API_KEY`), `LLM_BASE_URL` (default Groq), `LLM_MODEL`, `LLM_VISION_MODEL`, `LAB_ALLOWED_EMAILS`, `RESEND_API_KEY`, `RESEND_FROM`, `FRONTEND_URL`, `BACKEND_CORS_ORIGINS` / `BACKEND_CORS_ORIGIN_REGEX`.
-Frontend: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_API_BASE_URL`, `VITE_ENVIRONMENT`.
+Backend: `OWNER_NAME`, `ENVIRONMENT`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY`, `LLM_API_KEY` (or `GROQ_API_KEY`), `LLM_BASE_URL` (default Groq), `LLM_MODEL`, `LLM_VISION_MODEL`, `LAB_ALLOWED_EMAILS`, `RESEND_API_KEY`, `RESEND_FROM`, `FRONTEND_URL`, `BACKEND_CORS_ORIGINS` / `BACKEND_CORS_ORIGIN_REGEX`.
+Frontend: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_API_BASE_URL`, `VITE_ENVIRONMENT`, `VITE_OWNER_NAME`, `VITE_CONTACT_EMAIL`.
 
 ## 9. Migrations (applied in order; never edit after applied)
 01–16 legacy (written against a drifted DB; staging is built from a prod schema dump). 17 tenant curriculum · 18 tenants · 19 advisor_invites · 20 RLS lockdown · 21 drop email advisor policies · 22 elective slots · 23 cohorts lockdown · 24 advising_logs v2 · 25 advising notifications · 26 grading scales · 27 record attempts · 28 roster view · 29 uploaded_documents lockdown · 30 storage + degree_audits RLS (**apply after push**) · 31 template_courses category · 32 template_courses course_code text · 33 elective_assignments · 34 template owner · 35 progress indexes · 36 tenant slip_profile. From 30 on: staging first, then prod.

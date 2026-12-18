@@ -25,6 +25,7 @@ All secrets are managed in each platform's dashboard. **Never commit secret valu
 | `SUPABASE_JWT_SECRET`        | Declared in `config.py` (accepted from env) but **not used for user-token verification** — the backend verifies tokens via JWKS/ES256 (`auth.py`). Set it anyway to avoid config noise if your `.env` includes it. |
 | `RESEND_API_KEY`             | Transactional email (advisor invites, notifications)      |
 | `RESEND_FROM`                | Sender address, e.g. `noreply@syngrad.my`                 |
+| `OWNER_NAME`                 | Product owner shown in the API description, `GET /` and health output (default `Hakutora`) |
 | `BACKEND_CORS_ORIGINS`       | Comma-separated exact allowed origins (no globs)          |
 | `BACKEND_CORS_ORIGIN_REGEX`  | Python regex for dynamic preview URLs (optional). Example for staging: `^https://syngrad-git-dev-[a-z0-9-]+\.vercel\.app$` |
 
@@ -35,6 +36,8 @@ All secrets are managed in each platform's dashboard. **Never commit secret valu
 | `VITE_SUPABASE_URL`     | Supabase project URL (same value as `SUPABASE_URL`)  |
 | `VITE_SUPABASE_ANON_KEY`| Supabase anon key — public, subject to RLS           |
 | `VITE_API_BASE_URL`     | FastAPI backend URL, e.g. `https://syngrad-api-staging.onrender.com` |
+| `VITE_OWNER_NAME`       | Owner name in the footer (default `Hakutora`)        |
+| `VITE_CONTACT_EMAIL`    | Footer contact email; unset = no contact line        |
 
 > **CORS note:** Starlette's `allow_origins` does **exact string matching** — glob patterns like
 > `https://*.vercel.app` are silently ineffective. For staging preview URLs use

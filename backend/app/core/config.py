@@ -10,7 +10,7 @@ from pydantic import model_validator, field_validator
 class Settings(BaseSettings):
     # Global Identity & Metadata
     PROJECT_NAME: str = "SynGrad"
-    COMPANY_NAME: str = "Academic Advising"
+    OWNER_NAME: str = "Hakutora"
     PROJECT_DOMAIN: str = "localhost"
     API_V1_STR: str = "/api/v1"
     ENVIRONMENT: str = "development"

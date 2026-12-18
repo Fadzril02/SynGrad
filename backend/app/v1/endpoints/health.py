@@ -10,4 +10,4 @@ router = APIRouter(tags=["System"])
 @router.get("/health", summary="Health check")
 async def health_check():
     # Public endpoint: never expose keys, key fragments, URLs or config here.
-    return {"status": "ok", "environment": settings.ENVIRONMENT}
+    return {"status": "ok", "company": settings.OWNER_NAME, "environment": settings.ENVIRONMENT}

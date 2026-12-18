@@ -3,7 +3,7 @@
 Academic advising SaaS for Malaysian universities (syngrad.my). Students upload result slips; SynGrad builds a cumulative degree audit (credits, CGPA, prerequisites, electives) for the student and their advisor.
 
 **Status (2026-10-01):** UAT with first pilot advisor (UTM). Not yet public.
-**Owner:** Novus Mandiri (solo founder). Contact: novusmandiri@gmail.com
+**Owner:** Hakutora (solo founder)
 
 ## Read these first
 

@@ -1,6 +1,5 @@
 """
 [PROJECT_NAME] CSV Course Catalog Parser
-Company: [COMPANY_NAME]
 """
 
 import csv

@@ -8,6 +8,12 @@ Status: **Live** (in production) · **Dev** (on dev, not merged) · **Agreed** (
 
 ---
 
+## Branding
+
+**#34 Product owner is "Hakutora"** · Dev · 2026-12-18
+- Decision: the owner name shown publicly is Hakutora; the product stays SynGrad. It comes from `OWNER_NAME` (backend: API description, `company` on `GET /` and `/api/v1/health`) and `VITE_OWNER_NAME` (footer copyright), both defaulting to "Hakutora". The footer contact email comes from `VITE_CONTACT_EMAIL` with no default; unset → no contact line.
+- Why: one setting per app instead of scattered literals; no real email address in the repo.
+
 ## Accounts, emails, codes
 
 **#1 Student signup — any email** · Agreed · 2026-12-07

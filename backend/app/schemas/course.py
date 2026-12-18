@@ -1,6 +1,5 @@
 """
 [PROJECT_NAME] Course & Curriculum Schemas
-Company: [COMPANY_NAME]
 """
 
 from typing import List, Optional, Dict, Any
