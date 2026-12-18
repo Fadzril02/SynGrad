@@ -10,7 +10,7 @@ Status: **Live** (in production) · **Dev** (on dev, not merged) · **Agreed** (
 
 ## Accounts, emails, codes
 
-**#1 Student signup — any email** · Proposed · 2026-11-04
+**#1 Student signup — any email** · Agreed · 2026-12-07
 - Decision: students sign up with any email; optionally verify a student email → "Verified student".
 - Why: easy public launch; works after graduation and for institutions not on any domain list. Students only see their own data, so any email is safe.
 
@@ -18,7 +18,7 @@ Status: **Live** (in production) · **Dev** (on dev, not merged) · **Agreed** (
 - Decision: verified = email domain on the *student-domain list* (built from the GWfE xlsx, student domains only; no staff/alumni). Only verified students of that institution can join a cohort; only verified students count toward confirming shared course structures.
 - Why: the advisor must trust the student is really theirs.
 
-**#3 Advisor signup — staff email, verified** · Proposed · 2026-11-04 · Replaces invite-code-only signup
+**#3 Advisor signup — staff email, verified** · Replaced by #29 · 2026-11-04
 - Decision: advisors sign up with a staff email and must click a verification link. Known staff domain → auto-approved. Unknown domain → "Request access", founder approves once and adds the domain.
 - Why: advisors see other people's records; staff email proves they are a lecturer. Removes manual invite codes for normal cases.
 
@@ -98,6 +98,13 @@ Status: **Live** (in production) · **Dev** (on dev, not merged) · **Agreed** (
 - Update (2026-11-10): slip approval (`persist_audit_results`) reads existing EX/CT rows for the batch's (course, semester) before the upsert; if the batch would give one a different grade → 409 "Course X has an exemption in that semester — remove it first", nothing written. The same EX/CT row coming back through merged history is allowed. Template lookup is one public method, `get_student_template()` → (template_id, syllabus_year), tenant-scoped, raises if the template row is missing; the catalog and the exemption session both use it, and the exemptions endpoint no longer calls `_student_template_id`.
 - Why: approval upserts on (course, semester), so a slip graded in the exemption's session silently replaced the EX/CT row; the endpoint reached into a private helper and ran its own template query.
 
+**#25 Advisors need no setup; course structures come from the student library** · Agreed · 2026-12-07
+- Decision: advisors never have to upload a course structure. Each student picks (or, later, uploads) their institution + programme + intake structure from the shared library. A cohort only groups students; it no longer owns a template. Advisor role = view progress, reports, at-risk flags, and **suggest plans** (student accepts or declines; history kept).
+- Guards: students in a cohort should use a structure for the same programme + intake; the advisor sees a "different structure" flag otherwise. Advisors *may* fix or verify a structure (optional) → "advisor-verified" for everyone. Trust level is shown on structures and results.
+- Effect on code: the advisor CSV/template upload becomes an optional "fix or verify structure" tool; audits use the student's chosen library structure instead of `cohort → template`. Changes #15 and the template lookup in #23/#24 when built (after v1).
+- v1: unchanged — founder seeds UTM/UniKL structures; advisors still join via invite code.
+- Why: adoption is the biggest risk; lecturer setup effort blocked the pilot. One flow for single-player and cohorts; student-led growth.
+
 ## Product scope & order
 
 **#18 Build single-player mode first, then cohort integration** · Agreed · 2026-11-04
@@ -108,6 +115,38 @@ Status: **Live** (in production) · **Dev** (on dev, not merged) · **Agreed** (
 - In: any-email signup; pick Institution → Programme → Intake from a hand-seeded list; "not listed" request form; slips or one transcript; audit + CGPA; student self-confirms.
 - Out (later): handbook extraction, crowd verification, equivalences, planner.
 
+**#26 Students identified by a generated ID; matric optional** · Agreed · 2026-12-07
+- Decision: every student gets a generated unique ID (UUID); records, RLS and uniqueness use it. Matric number becomes optional (unique per institution when present).
+- Why: today `students.matric_no` is the global primary key, so single-player students without a matric can't exist and two institutions can't share a matric (Premortem P2).
+
+**#27 Basic planner in v1** · Agreed · 2026-12-07
+- Decision: v1 includes a simple graduation estimate + suggested next-semester courses (from remaining courses, prerequisites and each course's usual semester in the structure).
+- Why: survey (n=9) — planning ahead is the hard part; without it SynGrad is just another tracker.
+- 2026-12-07 additions: (a) "Fastest path to graduate" — earliest graduation from remaining credits, semester credit limits and short semesters (e.g. after a diploma credit transfer); (b) each course can carry "usually offered in Semester X" → warn when planning it in the wrong semester. Keep course sections possible in the data design so a timetable can plug in later.
+
+**#28 No payments for now** · Agreed · 2026-12-07 · Replaces the manual-DuitNow test idea
+- Decision: everything stays free (no gateway, no manual semester pass) until the founder decides otherwise.
+
+**#29 Advisor signup — any email, optional "Verified lecturer" badge** · Agreed · 2026-12-07 · Replaces #3
+- Decision: advisors can sign up with any email. Verifying a staff email gives a "Verified lecturer" badge. Students see "Verified lecturer" or "Unverified" on the join screen before they agree to share. v1 still uses invite codes; this comes with cohort join.
+- Why: advisors only see students who join and consent (#25), so open signup is low risk; the badge stops someone pretending to be a lecturer.
+
+**#30 Students confirm their own results; no advisor approval each semester** · Agreed · 2026-12-07
+- Decision: after upload the student checks and confirms results → saved as "student-confirmed". Advisors only view and can flag a row. Unreadable scans go to "Needs review" for the student, not the lecturer. The original AI-read values are always kept (`ai_grade` / `is_altered`), so edits stay visible.
+- Why: approving every slip each semester is a burden that blocks lecturers. A student who edits their own results only misleads themselves — SynGrad exists to help students, so self-confirmation fits the mission. Changes today's advisor-approval flow (finalize-approval) when built.
+
+**#31 Academic rules are dated data, set by whoever owns the group** · Agreed · 2026-12-07
+- Decision: rules such as Dean's List, probation and semester credit limits are stored with a start date, never in code; old semesters keep the old rule. Single-player student: fills the rules once for themselves. Advisor group (cohort): the advisor sets them and a change applies to every student in that group. Founder can seed institution defaults.
+- Why: universities change these rules over time; history must stay correct without reprogramming.
+
+**#32 Positioning: SynGrad is a planner for the future, not a tracker** · Agreed · 2026-12-07
+- Decision: the core promise is "prepare for what's next" — what to take, when you'll graduate, the fastest path — with tracking (audit, CGPA) as the base it builds on.
+- Why: survey (n=10) — tracking is already easy via portals; planning ahead, prerequisites and graduation timing are the pain; official portals don't plan.
+
+**#33 Timetable clash checker** · Open (not decided) · 2026-12-07
+- Idea: students enter each subject's class times in a weekly grid → clashes highlighted; later shared section times and AI reading official timetable PDFs.
+- For: real pain (3/8 complaints), weekly use, simple to build. Against: manual entry burden, no official data, free apps exist, scope risk. Decide after v1.
+
 ## Infrastructure
 
 **#20 Paid always-on backend for public launch** · Agreed · 2026-11-02 · Exception to "free tiers only"
@@ -117,12 +156,13 @@ Status: **Live** (in production) · **Dev** (on dev, not merged) · **Agreed** (
 **#21 Staging first, then production** · Live
 - Decision: all work on `dev` → staging → merge to `main`; migrations staging first.
 
-**#22 v1 launch: UTM + UniKL, exam slips only, fixed time box** · Agreed (institutions) · Proposed (date) · 2026-11-04
+**#22 v1 launch: UTM + UniKL, exam slips only, fixed time box** · Agreed · 2026-11-04 · date moved 2026-12-07
 - Decision: first public launch targets **UTM and UniKL students only**, exam slips only (no transcript import), degree audit + CGPA; "slips-only mode" (CGPA + history, no audit) for programmes not yet seeded; "not listed" → founder queue. Advisors still join via invite code (founder approves). Target launch 20 Dec 2026 (6-week box; cut scope, not the date) — date to confirm against exam calendar.
 - Reading: UTM text slips → rules; UniKL text slips → AI text reader (tested OK in /lab). Scans → best effort, "Needs review" if AI fails.
 - Needed for UniKL: production tenant row, real UniKL grading scale (from a slip/handbook grading key), student email domain, 1–2 seeded programmes, a few UniKL testers.
 - Deferred until after first-semester review: transcript import, other institutions, staff-email advisor signup, shared course library/crowd verification, payments in code, planner.
 - Why: the plan had no deadline and kept growing; two campuses with text slips keep AI cost and work small.
+- 2026-12-07: launch date moved from 20 Dec 2026 to around mid-January 2027 (after exams); same v1 scope.
 - 2026-11-10: confirmed UTM + UniKL even though UniKL has its own tracking app — SynGrad must offer what it doesn't (planning, graduation estimate, diploma credit transfer). Survey hint (n=9): planning is the hard part, all results are text PDFs → scan reading is best effort only. Detail: project doc "Finishable SynGrad launch plan".
 
 ---
